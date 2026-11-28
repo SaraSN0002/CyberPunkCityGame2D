@@ -38,6 +38,23 @@ class Menu:
                 if event.type == pygame.QUIT:
                     pygame.quit()  # Close Window
                     sys.exit()  # end pygame
+
+                if event.type == pygame.KEYDOWN:
+                    if event.key == pygame.K_DOWN:
+                        if menu_option < len(MENU_OPTION) - 1:
+                            menu_option += 1
+                        else:
+                            menu_option = 0
+
+                    if event.key == pygame.K_UP:
+                        if menu_option > 0:
+                            menu_option -= 1
+                        else:
+                            menu_option = len(MENU_OPTION) - 1
+
+                    if event.key == pygame.K_RETURN:
+                        return MENU_OPTION[menu_option]
+
     def menu_text(self, text_size, text, text_color, text_center_pos):
         text_font = pygame.font.Font('./asset/PressStart2P-Regular.ttf', text_size)
         text_surf = text_font.render(text, True, text_color)

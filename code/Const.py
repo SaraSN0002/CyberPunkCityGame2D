@@ -7,18 +7,26 @@ C_WHITE = (255, 255, 255)
 # E
 ENTITY_SPEED = {
     'Level1Bg0': 0,
-    'Level1Bg1': 1,
-    'Level1Bg2': 2,
-    'Level1Bg3': 3,
-    'Level1Bg4': 4,
-    'Level1Bg5': 5,
-    'Level1Bg6': 6,
+    'Level1Bg1': 0.1,
+    'Level1Bg2': 0.2,
+    'Level1Bg3': 0.4,
+    'Level1Bg4': 0.6,
+    'Level1Bg5': 0.8,
+    'Level1Bg6': 1.0,
+    'Level1Bg7': 1.5,
+    'Level1Bg8': 2.0,
     'Level2Bg0': 0,
     'Level2Bg1': 1,
     'Level2Bg2': 2,
     'Level2Bg3': 3,
     'Level2Bg4': 4,
     'Player1': 3,
+}
+
+# L
+LEVEL_BG_COUNT = {
+    'Level1Bg': 9,
+    'Level2Bg': 8,
 }
 
 # M
