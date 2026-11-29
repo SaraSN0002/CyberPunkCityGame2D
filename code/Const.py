@@ -2,6 +2,7 @@
 C_CYAN = (0, 255, 255)
 C_DARK = (15, 10, 35)
 C_PINK = (255, 0, 200)
+C_RED = (255, 80, 60)
 C_WHITE = (255, 255, 255)
 
 # E
@@ -23,6 +24,9 @@ ENTITY_SPEED = {
     'Player1': 3,
 }
 
+# G
+GOAL_CHIPS = 10
+
 # L
 LEVEL_BG_COUNT = {
     'Level1Bg': 9,
@@ -37,10 +41,24 @@ MENU_OPTION = ('NEW GAME',
 MENU_CONTROLS = ('LEFT / RIGHT  -  Move',
                  'UP / DOWN  -  Choose   |   ENTER  -  Select')
 
+
+# P
+PLAYER_HEALTH = 3
+
 # T
 TIMEOUT_STEP = 100  # 100ms
 
 TIMEOUT_LEVEL = 10000  # 10s
+
+TUTORIAL_SECONDS = 5
+TUTORIAL_TITLE = 'HOW TO PLAY'
+TUTORIAL_CATCH = 'CATCH'
+TUTORIAL_AVOID = 'AVOID'
+TUTORIAL_SKIP = 'ENTER  -  Skip'
+TUTORIAL_LINES = ('LEFT / RIGHT  -  Move',
+                  'Collect 10 chips to hack the system',
+                  'Wrong icons cost 1 health (3 max)')
+
 
 # W
 WIN_WIDTH = 576
