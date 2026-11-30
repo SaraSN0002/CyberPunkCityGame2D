@@ -1,11 +1,30 @@
 
 C_CYAN = (0, 255, 255)
 C_DARK = (15, 10, 35)
+C_DARK_RED = (40, 0, 10)
 C_PINK = (255, 0, 200)
 C_RED = (255, 80, 60)
 C_WHITE = (255, 255, 255)
 
 # E
+
+END_WIN_TITLE = 'SYSTEM HACKED!'
+END_WIN_SUB = 'Access granted'
+END_LOSE_TITLE = 'YOU GOT HACKED'
+END_LOSE_SUB = 'Access denied'
+END_BACK = 'Press ENTER to return to menu'
+
+ENEMY_ANIM_FRAMES = 4
+ENEMY_ANIM_MS = 50
+ENEMY_FRAME = (96, 96)
+ENEMY_SIZE = (96, 96)
+ENEMY_START = (100, 28)
+ENEMY_SPEED = 2
+ENEMY_DROP_MIN = 1500 #seconds
+ENEMY_DROP_MAX = 3000 #seconds
+ENEMY_CHIP_CHANCE = 0.6
+
+
 ENTITY_SPEED = {
     'Level1Bg0': 0,
     'Level1Bg1': 0.1,
@@ -24,8 +43,22 @@ ENTITY_SPEED = {
     'Player1': 3,
 }
 
+
 # G
-GOAL_CHIPS = 10
+GOAL_CHIPS = 3
+
+# I
+ITEM_CHIP = 'Icon1'
+ITEM_WRONG = 'IconWrong2'
+ITEM_SPEED_MIN = 1.5
+ITEM_SPEED_MAX = 3.0
+
+ITEM_KIND = {
+    ITEM_CHIP: 'chip',
+    ITEM_WRONG: 'wrong',
+}
+
+ITEM_SIZE = (16, 16)
 
 # L
 LEVEL_BG_COUNT = {
@@ -34,6 +67,8 @@ LEVEL_BG_COUNT = {
 }
 
 # M
+MAX_ITEMS_ON_SCREEN = 3
+
 MENU_OPTION = ('NEW GAME',
                'SCORE',
                'EXIT')
@@ -43,7 +78,12 @@ MENU_CONTROLS = ('LEFT / RIGHT  -  Move',
 
 
 # P
+PLAYER_FRAME = (48, 48)
 PLAYER_HEALTH = 3
+PLAYER_HITBOX_SHRINK = 4
+PLAYER_START = (264, 272)
+PLAYER_SPEED = 3
+
 
 # T
 TIMEOUT_STEP = 100  # 100ms
@@ -58,7 +98,6 @@ TUTORIAL_SKIP = 'ENTER  -  Skip'
 TUTORIAL_LINES = ('LEFT / RIGHT  -  Move',
                   'Collect 10 chips to hack the system',
                   'Wrong icons cost 1 health (3 max)')
-
 
 # W
 WIN_WIDTH = 576

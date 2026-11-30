@@ -2,8 +2,11 @@ import sys
 
 import pygame
 
-from code.Const import PLAYER_HEALTH, WIN_WIDTH, C_DARK, C_CYAN, GOAL_CHIPS, C_PINK
+from code.Const import PLAYER_HEALTH, WIN_WIDTH, C_DARK, C_CYAN, GOAL_CHIPS, C_PINK, MAX_ITEMS_ON_SCREEN
+from code.Enemy import Enemy
 from code.EntityFactory import EntityFactory
+from code.Item import Item
+
 
 class Level:
     def __init__(self, window, name):
@@ -11,6 +14,9 @@ class Level:
         self.name = name
         self.entity_list = []
         self.entity_list.extend(EntityFactory.get_entity(name + 'Bg'))
+        self.player = EntityFactory.get_entity('Player1')[0]
+        self.entity_list.append(self.player)
+        self.entity_list.extend(EntityFactory.get_entity('Enemy1'))
 
         self.chips = 0
         self.health = PLAYER_HEALTH
@@ -27,15 +33,43 @@ class Level:
         while True:
             clock.tick(60)
 
-            # DRAW ENTITIES
+            can_drop = self.count_items() < MAX_ITEMS_ON_SCREEN
+            new_entities = []
+
+            # UPDATE AND DRAW ENTITIES
             for ent in self.entity_list:
                 ent.move()
                 ent.draw(self.window)
+
+                if isinstance(ent, Enemy) and can_drop:
+                    drop = ent.drop()
+
+                    if drop is not None:
+                        item_list = EntityFactory.get_entity(
+                            drop[0], drop[1])
+                        new_entities.extend(item_list)
+
+            self.entity_list.extend(new_entities)
+
+            # REMOVE ITEMS THAT LEFT THE SCREEN
+            for item in list(self.entity_list):
+                if isinstance(item, Item):
+                    if item.is_off_screen():
+                        self.entity_list.remove(item)
+            # CHECK COLLISIONS
+            self.check_collisions()
 
             # DRAW HUD
             self.draw_hud()
 
             pygame.display.flip()
+
+            # CHECK END CONDITIONS
+            if self.health <= 0:
+                return 'lose'
+
+            if self.chips >= GOAL_CHIPS:
+                return 'win'
 
             # CHECK EVENTS
             for event in pygame.event.get():
@@ -45,14 +79,29 @@ class Level:
 
                 if event.type == pygame.KEYDOWN:
                     if event.key == pygame.K_ESCAPE:
-                        return
+                        return None
 
-                    # TEMPORARY TEST KEYS (remove later)
-                    if event.key == pygame.K_c:
-                            self.chips += 1
+    def count_items(self):
+        count = 0
 
-                    if event.key == pygame.K_h:
-                            self.health -= 1
+        for ent in self.entity_list:
+            if isinstance(ent, Item):
+                count += 1
+
+        return count
+
+    def check_collisions(self):
+        hitbox = self.player.get_hitbox()
+
+        for item in list(self.entity_list):
+            if isinstance(item, Item):
+                if hitbox.colliderect(item.rect):
+                    if item.kind == 'chip':
+                        self.chips += 1
+                    elif item.kind == 'wrong':
+                        self.health -= 1
+
+                    self.entity_list.remove(item)
 
     def draw_hud(self):
         self.window.blit(self.hud_bar, (0, 0))
